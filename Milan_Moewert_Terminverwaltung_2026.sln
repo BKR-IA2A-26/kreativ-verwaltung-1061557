@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37216.2 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Milan_Moewert_Terminverwaltung_2026", "Milan_Moewert_Terminverwaltung_2026\Milan_Moewert_Terminverwaltung_2026.csproj", "{C49E39F8-A49B-41FB-B84F-3FC357F4D890}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C49E39F8-A49B-41FB-B84F-3FC357F4D890}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C49E39F8-A49B-41FB-B84F-3FC357F4D890}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C49E39F8-A49B-41FB-B84F-3FC357F4D890}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C49E39F8-A49B-41FB-B84F-3FC357F4D890}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BC377F71-6243-4362-BD73-6177FE77E4BF}
+	EndGlobalSection
+EndGlobal
