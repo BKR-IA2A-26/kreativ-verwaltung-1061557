@@ -1,0 +1,62 @@
+﻿@model Milan_Moewert_Terminverwaltung_2026.Models.Urlaub
+
+@{
+    ViewData["Title"] = "Urlaub bearbeiten";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="page-title">Urlaub bearbeiten</h1>
+        <p class="page-subtitle">Vorhandenen Urlaubseintrag ändern</p>
+    </div>
+    <a asp-controller="Home" asp-action="Urlaub" class="btn btn-outline-primary">Zurück</a>
+</div>
+
+<div class="form-card">
+    <form asp-controller="Home" asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <input type="hidden" asp-for="UrlaubId" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="MitarbeiterId" class="form-label">Mitarbeiter</label>
+                <select asp-for="MitarbeiterId" class="form-select" asp-items="ViewBag.MitarbeiterId">
+                    <option value="">Bitte auswählen</option>
+                </select>
+                <span asp-validation-for="MitarbeiterId" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Tage" class="form-label">Tage</label>
+                <input asp-for="Tage" type="number" class="form-control" />
+                <span asp-validation-for="Tage" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="ZeitraumVon" class="form-label">Von</label>
+                <input asp-for="ZeitraumVon" type="date" class="form-control" />
+                <span asp-validation-for="ZeitraumVon" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="ZeitraumBis" class="form-label">Bis</label>
+                <input asp-for="ZeitraumBis" type="date" class="form-control" />
+                <span asp-validation-for="ZeitraumBis" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap mt-4">
+            <button type="submit" class="btn btn-primary">Änderungen speichern</button>
+            <a asp-controller="Home" asp-action="Urlaub" class="btn btn-outline-secondary">Abbrechen</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,80 @@
+﻿@model IEnumerable<Milan_Moewert_Terminverwaltung_2026.Models.Abteilung>
+
+@{
+    ViewData["Title"] = "Abteilungen";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="page-title">Abteilungen</h1>
+        <p class="page-subtitle">Alle Abteilungen im Überblick</p>
+    </div>
+
+    <div class="d-flex gap-2 flex-wrap">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">
+            Zurück
+        </a>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 px-1">
+        <div>
+            <span class="badge-soft">Verwaltung</span>
+        </div>
+
+        <div class="text-muted fw-semibold">
+            Anzahl:
+            <span class="text-dark">@Model.Count()</span>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Abteilung</th>
+                    <th>Unternehmen</th>
+                    <th class="text-end">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.AbteilungId</td>
+                            <td>
+                                <div class="fw-bold">@item.NameAbteilung</div>
+                                <div class="text-muted small">Abteilungsnummer: @item.AbteilungId</div>
+                            </td>
+                            <td>
+                                @if (item.Unternehmen != null)
+                                {
+                                    <span>@item.Unternehmen.Name</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Kein Unternehmen vorhanden</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <span class="badge-soft">Aktiv</span>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">
+                            Keine Daten vorhanden.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

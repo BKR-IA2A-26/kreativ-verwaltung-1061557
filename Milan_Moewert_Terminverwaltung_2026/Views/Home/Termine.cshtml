@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Milan_Moewert_Terminverwaltung_2026.Models.Termine>
+
+@{
+    ViewData["Title"] = "Termine";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="page-title">Termine</h1>
+        <p class="page-subtitle">Alle Termine im Überblick</p>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">Zurück</a>
+</div>
+
+<div class="table-card">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 px-1">
+        <span class="badge-soft">Termin Übersicht</span>
+        <div class="text-muted fw-semibold">
+            Anzahl: <span class="text-dark">@(Model?.Count() ?? 0)</span>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Beschreibung</th>
+                    <th>Von</th>
+                    <th>Bis</th>
+                    <th>Mitarbeiter</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.TerminId</td>
+                            <td>
+                                <div class="fw-bold">@item.Beschreibung</div>
+                                <div class="text-muted small">Termin-ID: @item.TerminId</div>
+                            </td>
+                            <td>@item.ZeitraumVon.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@item.ZeitraumBis.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@item.Mitarbeiter?.Vorname @item.Mitarbeiter?.Nachname</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">Keine Daten vorhanden.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

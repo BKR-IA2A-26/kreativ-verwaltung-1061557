@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Milan_Moewert_Terminverwaltung_2026.Models.Mitarbeiter>
+
+@{
+    ViewData["Title"] = "Mitarbeiter";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="page-title">Mitarbeiter</h1>
+        <p class="page-subtitle">Alle Mitarbeiter im Überblick</p>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">Zurück</a>
+</div>
+
+<div class="table-card">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 px-1">
+        <span class="badge-soft">Team Übersicht</span>
+        <div class="text-muted fw-semibold">
+            Anzahl: <span class="text-dark">@(Model?.Count() ?? 0)</span>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Mitarbeiter</th>
+                    <th>Telefon</th>
+                    <th>Email</th>
+                    <th>Abteilung</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.MitarbeiterId</td>
+                            <td>
+                                <div class="fw-bold">@item.Vorname @item.Nachname</div>
+                                <div class="text-muted small">Mitarbeiter-ID: @item.MitarbeiterId</div>
+                            </td>
+                            <td>@item.Telefonnummer</td>
+                            <td>@item.Email</td>
+                            <td>@item.Abteilung?.NameAbteilung</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">Keine Daten vorhanden.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

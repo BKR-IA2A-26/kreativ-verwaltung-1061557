@@ -1,0 +1,29 @@
+﻿@model IEnumerable<Milan_Moewert_Terminverwaltung_2026.Models.Mitarbeiter>
+
+<h1>Mitarbeiter</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Vorname</th>
+            <th>Nachname</th>
+            <th>Telefonnummer</th>
+            <th>Email</th>
+            <th>Abteilung</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MitarbeiterId</td>
+                <td>@item.Vorname</td>
+                <td>@item.Nachname</td>
+                <td>@item.Telefonnummer</td>
+                <td>@item.Email</td>
+                <td>@item.Abteilung?.NameAbteilung</td>
+            </tr>
+        }
+    </tbody>
+</table>
