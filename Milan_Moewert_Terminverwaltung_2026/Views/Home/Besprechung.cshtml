@@ -9,52 +9,62 @@
         <h1 class="page-title">Besprechungen</h1>
         <p class="page-subtitle">Alle Besprechungen im Überblick</p>
     </div>
-    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">Zurück</a>
+    <div class="d-flex gap-2">
+        <a asp-controller="Home" asp-action="BesprechungCreate" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Hinzufügen
+        </a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Zurück</a>
+    </div>
 </div>
 
 <div class="table-card">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 px-1">
-        <span class="badge-soft">Meeting Übersicht</span>
-        <div class="text-muted fw-semibold">
-            Anzahl: <span class="text-dark">@(Model?.Count() ?? 0)</span>
-        </div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="badge-soft">Anzahl: @(Model?.Count() ?? 0)</span>
     </div>
-
     <div class="table-responsive">
-        <table class="table align-middle">
+        <table class="table">
             <thead>
                 <tr>
                     <th>ID</th>
                     <th>Thema</th>
+                    <th>Mitarbeiter</th>
+                    <th>Abteilung</th>
                     <th>Von</th>
                     <th>Bis</th>
-                    <th>Abteilung</th>
-                    <th>Mitarbeiter</th>
+                    <th>Aktionen</th>
                 </tr>
             </thead>
             <tbody>
                 @if (Model != null && Model.Any())
                 {
-                    @foreach (var item in Model)
+                    foreach (var item in Model)
                     {
                         <tr>
                             <td>@item.BesprechungId</td>
-                            <td>
-                                <div class="fw-bold">@item.Thema</div>
-                                <div class="text-muted small">Besprechung #@item.BesprechungId</div>
-                            </td>
+                            <td>@item.Thema</td>
+                            <td>@item.Mitarbeiter?.Vorname @item.Mitarbeiter?.Nachname</td>
+                            <td>@item.Abteilung?.NameAbteilung</td>
                             <td>@item.ZeitraumVon.ToString("dd.MM.yyyy HH:mm")</td>
                             <td>@item.ZeitraumBis.ToString("dd.MM.yyyy HH:mm")</td>
-                            <td>@item.Abteilung?.NameAbteilung</td>
-                            <td>@item.Mitarbeiter?.Vorname @item.Mitarbeiter?.Nachname</td>
+                            <td>
+                                <div class="action-group">
+                                    <a asp-controller="Home" asp-action="BesprechungEdit" asp-route-id="@item.BesprechungId" class="btn btn-sm btn-outline-warning">
+                                        <i class="bi bi-pencil-fill"></i> Bearbeiten
+                                    </a>
+                                    <form asp-controller="Home" asp-action="BesprechungDelete" asp-route-id="@item.BesprechungId" method="post" onsubmit="return confirm('Wirklich löschen?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash-fill"></i> Löschen
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
                     }
                 }
                 else
                 {
-                    <tr>
-                        <td colspan="6" class="text-center text-muted py-4">Keine Daten vorhanden.</td>
-                    </tr>
+                    <tr><td colspan="7" class="empty-state">Keine Daten vorhanden.</td></tr>
                 }
             </tbody>
         </table>

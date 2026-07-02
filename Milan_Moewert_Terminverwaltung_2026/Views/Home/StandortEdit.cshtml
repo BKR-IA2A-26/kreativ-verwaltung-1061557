@@ -1,0 +1,44 @@
+﻿@model Milan_Moewert_Terminverwaltung_2026.Models.Standort
+
+@{
+    ViewData["Title"] = "Standort bearbeiten";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="page-title">Standort bearbeiten</h1>
+        <p class="page-subtitle">Standort aktualisieren</p>
+    </div>
+    <a asp-controller="Home" asp-action="Standort" class="btn btn-outline-primary">Zurück</a>
+</div>
+
+<div class="form-card">
+    <form asp-controller="Home" asp-action="StandortEdit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="StandortId" />
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Plz" class="form-label">PLZ</label>
+                <input asp-for="Plz" class="form-control" />
+                <span asp-validation-for="Plz" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Ort" class="form-label">Ort</label>
+                <input asp-for="Ort" class="form-control" />
+                <span asp-validation-for="Ort" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap mt-4">
+            <button type="submit" class="btn btn-primary">Speichern</button>
+            <a asp-controller="Home" asp-action="Standort" class="btn btn-outline-secondary">Abbrechen</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

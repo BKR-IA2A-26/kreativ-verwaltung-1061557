@@ -8,10 +8,14 @@
     --text: #1f2937;
     --muted: #6b7280;
     --border: #e5e7eb;
+    --success: #16a34a;
+    --warning: #f59e0b;
+    --danger: #e11d48;
     --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
     --shadow-md: 0 16px 40px rgba(15, 23, 42, 0.10);
     --radius: 22px;
     --radius-sm: 14px;
+    --radius-lg: 28px;
 }
 
 html {
@@ -30,8 +34,7 @@ main {
     padding-bottom: 2rem;
 }
 
-.container,
-.container-fluid {
+.container, .container-fluid {
     position: relative;
     z-index: 1;
 }
@@ -63,8 +66,7 @@ main {
         color: var(--primary) !important;
     }
 
-.page-header,
-.header-card {
+.page-header, .header-card {
     background: linear-gradient(135deg, rgba(31, 111, 235, 0.10), rgba(15, 118, 110, 0.08));
     border: 1px solid rgba(255, 255, 255, 0.7);
     border-radius: var(--radius);
@@ -86,8 +88,7 @@ main {
     font-size: 1.02rem;
 }
 
-.card,
-.content-card {
+.card, .content-card {
     background: var(--surface);
     border: 1px solid rgba(229, 231, 235, 0.9);
     border-radius: var(--radius);
@@ -102,7 +103,7 @@ main {
 .table-card {
     background: rgba(255, 255, 255, 0.90);
     border: 1px solid rgba(229, 231, 235, 0.85);
-    border-radius: 28px;
+    border-radius: var(--radius-lg);
     padding: 1.25rem;
     box-shadow: var(--shadow-md);
 }
@@ -119,8 +120,8 @@ main {
 
     .table thead th {
         border: none !important;
-        background: #f5efe6;
-        color: #c77800;
+        background: rgba(31, 111, 235, 0.08);
+        color: var(--primary-dark);
         font-size: 1rem;
         font-weight: 800;
         padding: 1rem 1.2rem;
@@ -182,16 +183,14 @@ main {
     color: #334155;
 }
 
-.form-control,
-.form-select {
+.form-control, .form-select {
     border-radius: 14px;
     border: 1px solid #dbe2ea;
     padding: 0.82rem 1rem;
     background: #fbfdff;
 }
 
-    .form-control:focus,
-    .form-select:focus {
+    .form-control:focus, .form-select:focus {
         border-color: rgba(31, 111, 235, 0.45);
         box-shadow: 0 0 0 0.22rem rgba(31, 111, 235, 0.12);
         background: #ffffff;
@@ -244,7 +243,7 @@ main {
     }
 
 .btn-outline-warning {
-    border: 1px solid #facc15;
+    border: 1px solid var(--warning);
     color: #b45309;
     background: #fffdf5;
 }
@@ -256,7 +255,7 @@ main {
     }
 
 .btn-outline-danger {
-    border: 1px solid #fda4af;
+    border: 1px solid var(--danger);
     color: #be123c;
     background: #fff7f7;
 }
@@ -279,11 +278,13 @@ main {
         border-color: #94a3b8;
     }
 
-.btn-warning,
-.btn-danger,
-.btn-success,
-.btn-secondary {
+.btn-warning, .btn-danger, .btn-success, .btn-secondary {
     border: none;
+}
+
+.btn-success {
+    background: var(--success);
+    color: #fff;
 }
 
 .action-group {
@@ -342,22 +343,14 @@ footer.footer {
         font-size: 1.6rem;
     }
 
-    .page-header,
-    .header-card,
-    .table-card,
-    .form-card {
+    .page-header, .header-card, .table-card, .form-card {
         border-radius: 18px;
         padding: 1rem;
     }
 
-    .table thead th,
-    .table tbody td {
+    .table thead th, .table tbody td {
         padding: 0.85rem 0.8rem;
         font-size: 0.95rem;
-    }
-
-    .btn {
-        width: auto;
     }
 
     .action-group {
@@ -365,8 +358,48 @@ footer.footer {
         align-items: stretch;
     }
 
-        .action-group .btn,
-        .action-group form button {
+        .action-group .btn, .action-group form button {
             width: 100%;
         }
+}
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    padding: 8px 0 32px;
+}
+
+.dashboard-card {
+    background: var(--surface);
+    border: 1px solid rgba(229, 231, 235, 0.9);
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-md);
+    }
+
+.card-icon {
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.dashboard-card h4 {
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 4px;
 }

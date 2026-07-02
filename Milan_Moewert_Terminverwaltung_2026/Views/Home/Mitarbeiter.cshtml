@@ -9,52 +9,60 @@
         <h1 class="page-title">Mitarbeiter</h1>
         <p class="page-subtitle">Alle Mitarbeiter im Überblick</p>
     </div>
-    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">Zurück</a>
+    <div class="d-flex gap-2">
+        <a asp-controller="Home" asp-action="MitarbeiterCreate" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Hinzufügen
+        </a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Zurück</a>
+    </div>
 </div>
 
 <div class="table-card">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 px-1">
-        <span class="badge-soft">Team Übersicht</span>
-        <div class="text-muted fw-semibold">
-            Anzahl: <span class="text-dark">@(Model?.Count() ?? 0)</span>
-        </div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="badge-soft">Anzahl: @(Model?.Count() ?? 0)</span>
     </div>
-
     <div class="table-responsive">
-        <table class="table align-middle">
+        <table class="table">
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Mitarbeiter</th>
-                    <th>Telefon</th>
-                    <th>Email</th>
+                    <th>Name</th>
+                    <th>Kontakt</th>
                     <th>Abteilung</th>
+                    <th>Aktionen</th>
                 </tr>
             </thead>
             <tbody>
                 @if (Model != null && Model.Any())
                 {
-                    @foreach (var item in Model)
+                    foreach (var item in Model)
                     {
                         <tr>
                             <td>@item.MitarbeiterId</td>
-                            <td>
-                                <div class="fw-bold">@item.Vorname @item.Nachname</div>
-                                <div class="text-muted small">Mitarbeiter-ID: @item.MitarbeiterId</div>
-                            </td>
-                            <td>@item.Telefonnummer</td>
-                            <td>@item.Email</td>
+                            <td>@item.Vorname @item.Nachname</td>
+                            <td>@item.Email<br /><span class="text-muted small">@item.Telefonnummer</span></td>
                             <td>@item.Abteilung?.NameAbteilung</td>
+                            <td>
+                                <div class="action-group">
+                                    <a asp-controller="Home" asp-action="MitarbeiterEdit" asp-route-id="@item.MitarbeiterId" class="btn btn-sm btn-outline-warning">
+                                        <i class="bi bi-pencil-fill"></i> Bearbeiten
+                                    </a>
+                                    <form asp-controller="Home" asp-action="MitarbeiterDelete" asp-route-id="@item.MitarbeiterId" method="post" onsubmit="return confirm('Wirklich löschen?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash-fill"></i> Löschen
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
                     }
                 }
                 else
                 {
-                    <tr>
-                        <td colspan="5" class="text-center text-muted py-4">Keine Daten vorhanden.</td>
-                    </tr>
+                    <tr><td colspan="5" class="empty-state">Keine Daten vorhanden.</td></tr>
                 }
             </tbody>
         </table>
     </div>
-</div>
+</div>^

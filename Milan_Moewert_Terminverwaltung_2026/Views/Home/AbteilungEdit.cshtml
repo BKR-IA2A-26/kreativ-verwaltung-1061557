@@ -1,0 +1,46 @@
+﻿@model Milan_Moewert_Terminverwaltung_2026.Models.Abteilung
+
+@{
+    ViewData["Title"] = "Abteilung bearbeiten";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="page-title">Abteilung bearbeiten</h1>
+        <p class="page-subtitle">Abteilung aktualisieren</p>
+    </div>
+    <a asp-controller="Home" asp-action="Abteilung" class="btn btn-outline-primary">Zurück</a>
+</div>
+
+<div class="form-card">
+    <form asp-controller="Home" asp-action="AbteilungEdit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="AbteilungId" />
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="NameAbteilung" class="form-label">Abteilungsname</label>
+                <input asp-for="NameAbteilung" class="form-control" />
+                <span asp-validation-for="NameAbteilung" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="UnternehmenId" class="form-label">Unternehmen</label>
+                <select asp-for="UnternehmenId" class="form-select" asp-items="ViewBag.UnternehmenId">
+                    <option value="">Bitte auswählen</option>
+                </select>
+                <span asp-validation-for="UnternehmenId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap mt-4">
+            <button type="submit" class="btn btn-primary">Speichern</button>
+            <a asp-controller="Home" asp-action="Abteilung" class="btn btn-outline-secondary">Abbrechen</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

@@ -1,0 +1,63 @@
+﻿@model Milan_Moewert_Terminverwaltung_2026.Models.Besprechung
+
+@{
+    ViewData["Title"] = "Besprechung bearbeiten";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="page-title">Besprechung bearbeiten</h1>
+        <p class="page-subtitle">Besprechungsdaten aktualisieren</p>
+    </div>
+    <a asp-controller="Home" asp-action="Besprechung" class="btn btn-outline-primary">Zurück</a>
+</div>
+
+<div class="form-card">
+    <form asp-controller="Home" asp-action="BesprechungEdit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="BesprechungId" />
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Thema" class="form-label">Thema</label>
+                <input asp-for="Thema" class="form-control" />
+                <span asp-validation-for="Thema" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="MitarbeiterId" class="form-label">Mitarbeiter</label>
+                <select asp-for="MitarbeiterId" class="form-select" asp-items="ViewBag.MitarbeiterId">
+                    <option value="">Bitte auswählen</option>
+                </select>
+                <span asp-validation-for="MitarbeiterId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="AbteilungId" class="form-label">Abteilung</label>
+                <select asp-for="AbteilungId" class="form-select" asp-items="ViewBag.AbteilungId">
+                    <option value="">Bitte auswählen</option>
+                </select>
+                <span asp-validation-for="AbteilungId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ZeitraumVon" class="form-label">Von</label>
+                <input asp-for="ZeitraumVon" type="datetime-local" class="form-control" />
+                <span asp-validation-for="ZeitraumVon" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ZeitraumBis" class="form-label">Bis</label>
+                <input asp-for="ZeitraumBis" type="datetime-local" class="form-control" />
+                <span asp-validation-for="ZeitraumBis" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap mt-4">
+            <button type="submit" class="btn btn-primary">Speichern</button>
+            <a asp-controller="Home" asp-action="Besprechung" class="btn btn-outline-secondary">Abbrechen</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

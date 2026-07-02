@@ -9,70 +9,56 @@
         <h1 class="page-title">Abteilungen</h1>
         <p class="page-subtitle">Alle Abteilungen im Überblick</p>
     </div>
-
-    <div class="d-flex gap-2 flex-wrap">
-        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">
-            Zurück
+    <div class="d-flex gap-2">
+        <a asp-controller="Home" asp-action="AbteilungCreate" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Hinzufügen
         </a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Zurück</a>
     </div>
 </div>
 
 <div class="table-card">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 px-1">
-        <div>
-            <span class="badge-soft">Verwaltung</span>
-        </div>
-
-        <div class="text-muted fw-semibold">
-            Anzahl:
-            <span class="text-dark">@Model.Count()</span>
-        </div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="badge-soft">Anzahl: @(Model?.Count() ?? 0)</span>
     </div>
-
     <div class="table-responsive">
-        <table class="table align-middle">
+        <table class="table">
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Abteilung</th>
+                    <th>Abteilungsname</th>
                     <th>Unternehmen</th>
-                    <th class="text-end">Status</th>
+                    <th>Aktionen</th>
                 </tr>
             </thead>
             <tbody>
                 @if (Model != null && Model.Any())
                 {
-                    @foreach (var item in Model)
+                    foreach (var item in Model)
                     {
                         <tr>
                             <td>@item.AbteilungId</td>
+                            <td>@item.NameAbteilung</td>
+                            <td>@item.Unternehmen?.Name</td>
                             <td>
-                                <div class="fw-bold">@item.NameAbteilung</div>
-                                <div class="text-muted small">Abteilungsnummer: @item.AbteilungId</div>
-                            </td>
-                            <td>
-                                @if (item.Unternehmen != null)
-                                {
-                                    <span>@item.Unternehmen.Name</span>
-                                }
-                                else
-                                {
-                                    <span class="text-muted">Kein Unternehmen vorhanden</span>
-                                }
-                            </td>
-                            <td class="text-end">
-                                <span class="badge-soft">Aktiv</span>
+                                <div class="action-group">
+                                    <a asp-controller="Home" asp-action="AbteilungEdit" asp-route-id="@item.AbteilungId" class="btn btn-sm btn-outline-warning">
+                                        <i class="bi bi-pencil-fill"></i> Bearbeiten
+                                    </a>
+                                    <form asp-controller="Home" asp-action="AbteilungDelete" asp-route-id="@item.AbteilungId" method="post" onsubmit="return confirm('Wirklich löschen?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash-fill"></i> Löschen
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     }
                 }
                 else
                 {
-                    <tr>
-                        <td colspan="4" class="text-center text-muted py-4">
-                            Keine Daten vorhanden.
-                        </td>
-                    </tr>
+                    <tr><td colspan="4" class="empty-state">Keine Daten vorhanden.</td></tr>
                 }
             </tbody>
         </table>

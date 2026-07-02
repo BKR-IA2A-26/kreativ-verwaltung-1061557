@@ -1,0 +1,60 @@
+﻿@model Milan_Moewert_Terminverwaltung_2026.Models.Mitarbeiter
+
+@{
+    ViewData["Title"] = "Mitarbeiter hinzufügen";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+        <h1 class="page-title">Mitarbeiter hinzufügen</h1>
+        <p class="page-subtitle">Neuen Mitarbeiter anlegen</p>
+    </div>
+    <a asp-controller="Home" asp-action="Mitarbeiter" class="btn btn-outline-primary">Zurück</a>
+</div>
+
+<div class="form-card">
+    <form asp-controller="Home" asp-action="MitarbeiterCreate" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Vorname" class="form-label">Vorname</label>
+                <input asp-for="Vorname" class="form-control" />
+                <span asp-validation-for="Vorname" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Nachname" class="form-label">Nachname</label>
+                <input asp-for="Nachname" class="form-control" />
+                <span asp-validation-for="Nachname" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Telefonnummer" class="form-label">Telefonnummer</label>
+                <input asp-for="Telefonnummer" class="form-control" />
+                <span asp-validation-for="Telefonnummer" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label">E-Mail</label>
+                <input asp-for="Email" type="email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="AbteilungId" class="form-label">Abteilung</label>
+                <select asp-for="AbteilungId" class="form-select" asp-items="ViewBag.AbteilungId">
+                    <option value="">Bitte auswählen</option>
+                </select>
+                <span asp-validation-for="AbteilungId" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap mt-4">
+            <button type="submit" class="btn btn-primary">Speichern</button>
+            <a asp-controller="Home" asp-action="Mitarbeiter" class="btn btn-outline-secondary">Abbrechen</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}
